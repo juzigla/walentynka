@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zostaniesz moją Walentynką?</title>
+    <style>
+        body {
+            background-color: #ffdae0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+            position: relative;
+        }
+        h1 { color: #333; font-size: 24px; margin-bottom: 30px; }
+        .buttons { display: flex; justify-content: space-around; }
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #f0f0f0; color: #333; position: absolute; }
+        .success-page { display: none; }
+        img { width: 100%; border-radius: 10px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <h1 id="question">Zostaniesz moją Walentynką? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn">TAK</button>
+            <button id="noBtn" style="left: 200px; top: 125px;">NIE</button>
+        </div>
+    </div>
+
+    <div class="container success-page" id="successPage">
+        <h1>HURA!!! 😍</h1>
+        <p>Najlepsza decyzja w życiu!</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpndW1uM2R0bmR0bmR0bmR0bmR0bmR0bmR0bmR0bmR0bmR0bmR0JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lH4ADRtAYnGsLe/giphy.gif" alt="Happy Dance">
+        <p>Kocham Cię! ❤️</p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContainer = document.getElementById('mainContainer');
+        const successPage = document.getElementById('successPage');
+
+        // Funkcja uciekającego przycisku NIE
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // Kliknięcie TAK
+        yesBtn.addEventListener('click', () => {
+            mainContainer.style.display = 'none';
+            successPage.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
